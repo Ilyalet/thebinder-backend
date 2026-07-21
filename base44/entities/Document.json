@@ -1,0 +1,47 @@
+{
+  "name": "Document",
+  "type": "object",
+  "title": "Document",
+  "description": "An uploaded document (receipt, warranty, bill, insurance, etc.) with AI-extracted metadata.",
+  "properties": {
+    "name": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "summary": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": []
+    },
+    "image_url": {
+      "type": "string"
+    },
+    "extracted_text": {
+      "type": "string"
+    },
+    "upload_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["processing", "completed", "failed"],
+      "default": "processing"
+    },
+    "processing_error": {
+      "type": "string"
+    },
+    "is_favorite": {
+      "type": "boolean",
+      "default": false
+    },
+    "folder_id": {
+      "type": "string"
+    }
+  },
+  "required": ["image_url", "status"]
+}

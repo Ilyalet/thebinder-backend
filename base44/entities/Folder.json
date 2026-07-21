@@ -1,0 +1,14 @@
+{
+  "name": "Folder",
+  "type": "object",
+  "title": "Folder",
+  "description": "A user-defined folder for organizing documents.",
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    }
+  },
+  "required": ["name"]
+}

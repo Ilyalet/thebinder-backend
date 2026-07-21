@@ -1,0 +1,39 @@
+{
+  "name": "Task",
+  "type": "object",
+  "title": "Task",
+  "description": "A user task or reminder. Reminders are Task rows with type: 'reminder', not a separate entity.",
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 1000
+    },
+    "due_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "priority": {
+      "type": "string",
+      "enum": ["low", "medium", "high"],
+      "default": "medium"
+    },
+    "type": {
+      "type": "string",
+      "enum": ["task", "reminder"]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["pending", "in_progress", "done"],
+      "default": "pending"
+    },
+    "document_id": {
+      "type": "string"
+    }
+  },
+  "required": ["title", "type", "status"]
+}

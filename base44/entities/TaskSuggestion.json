@@ -1,0 +1,37 @@
+{
+  "name": "TaskSuggestion",
+  "type": "object",
+  "title": "Task Suggestion",
+  "description": "An AI-suggested task or reminder extracted from a document, pending user approval.",
+  "properties": {
+    "document_id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 1000
+    },
+    "due_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "priority": {
+      "type": "string",
+      "enum": ["low", "medium", "high"]
+    },
+    "type": {
+      "type": "string",
+      "enum": ["task", "reminder"]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["pending", "approved", "rejected"],
+      "default": "pending"
+    }
+  },
+  "required": ["document_id", "title", "type", "status"]
+}

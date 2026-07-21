@@ -1,0 +1,19 @@
+{
+  "name": "Tag",
+  "type": "object",
+  "title": "Tag",
+  "description": "Color/rename/merge metadata for a tag string. The source of truth for which tags exist is the union of Document.tags arrays; Tag rows are lazily created for any tag string that doesn't have one yet.",
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 50
+    },
+    "color": {
+      "type": "string",
+      "enum": ["gray", "red", "orange", "yellow", "green", "blue", "purple", "pink"],
+      "default": "gray"
+    }
+  },
+  "required": ["name"]
+}
