@@ -2,7 +2,7 @@
   "name": "Task",
   "type": "object",
   "title": "Task",
-  "description": "A user task or reminder. Reminders are Task rows with type: 'reminder', not a separate entity.",
+  "description": "A user task or reminder. Reminders are Task rows with type: 'reminder', not a separate entity. Tasks are to-do items: due_date is an optional deadline, never shown on the calendar. Reminders are calendar events: due_date + due_time are both required and drive Calendar display and .ics export.",
   "properties": {
     "title": {
       "type": "string",
@@ -16,6 +16,11 @@
     "due_date": {
       "type": "string",
       "format": "date"
+    },
+    "due_time": {
+      "type": "string",
+      "format": "time",
+      "description": "24h HH:MM. Required for reminders, unused for tasks."
     },
     "priority": {
       "type": "string",

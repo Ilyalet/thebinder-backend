@@ -9,9 +9,13 @@ function escapeICS(text = '') {
   return String(text).replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/,/g, '\\,').replace(/;/g, '\\;');
 }
 
-function toICSDate(dateStr) {
-  // due_date is stored as YYYY-MM-DD; render as an all-day VALUE=DATE
-  return dateStr.replace(/-/g, '');
+function pad(n) {
+  return String(n).padStart(2, '0');
+}
+
+function formatICSDateTime(date) {
+  // Floating local time (no Z/TZID) — matches the wall-clock time the user entered.
+  return `${date.getFullYear()}${pad(date.getMonth() + 1)}${pad(date.getDate())}T${pad(date.getHours())}${pad(date.getMinutes())}${pad(date.getSeconds())}`;
 }
 
 Deno.serve(async (req) => {
@@ -22,20 +26,24 @@ Deno.serve(async (req) => {
       return new Response('Unauthorized', { status: 401 });
     }
 
+    // Only reminders are calendar events — tasks are a plain to-do list and never exported.
     const tasks = await base44.entities.Task.list('-due_date', 5000);
-    const eventsWithDates = tasks.filter((t) => t.due_date);
+    const reminders = tasks.filter((t) => t.type === 'reminder' && t.due_date && t.due_time);
 
     const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//TheBinder//Calendar Export//EN', 'CALSCALE:GREGORIAN'];
 
-    for (const task of eventsWithDates) {
+    for (const reminder of reminders) {
+      const start = new Date(`${reminder.due_date}T${reminder.due_time}:00`);
+      const end = new Date(start.getTime() + 30 * 60000);
       lines.push(
         'BEGIN:VEVENT',
-        `UID:${task.id}@thebinder.app`,
+        `UID:${reminder.id}@thebinder.app`,
         `DTSTAMP:${new Date().toISOString().replace(/[-:]/g, '').split('.')[0]}Z`,
-        `DTSTART;VALUE=DATE:${toICSDate(task.due_date)}`,
-        `SUMMARY:${escapeICS(`${task.type === 'reminder' ? 'Reminder' : 'Task'}: ${task.title}`)}`,
-        task.description ? `DESCRIPTION:${escapeICS(task.description)}` : null,
-        `PRIORITY:${task.priority === 'high' ? 1 : task.priority === 'medium' ? 5 : 9}`,
+        `DTSTART:${formatICSDateTime(start)}`,
+        `DTEND:${formatICSDateTime(end)}`,
+        `SUMMARY:${escapeICS(`Reminder: ${reminder.title}`)}`,
+        reminder.description ? `DESCRIPTION:${escapeICS(reminder.description)}` : null,
+        `PRIORITY:${reminder.priority === 'high' ? 1 : reminder.priority === 'medium' ? 5 : 9}`,
         'END:VEVENT'
       );
     }

@@ -19,6 +19,11 @@
       "type": "string",
       "format": "date"
     },
+    "due_time": {
+      "type": "string",
+      "format": "time",
+      "description": "24h HH:MM. Only set when type is 'reminder' and the source document states a specific time."
+    },
     "priority": {
       "type": "string",
       "enum": ["low", "medium", "high"]
